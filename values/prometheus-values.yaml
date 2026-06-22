@@ -1,0 +1,33 @@
+# Prometheus Configuration
+prometheus:
+  prometheusSpec:
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 20Gi
+
+# Grafana Configuration
+grafana:
+  enabled: true
+  persistence:
+    type: pvc
+    enabled: true
+    accessModes:
+      - ReadWriteOnce
+    size: 5Gi
+    finalizers:
+      - kubernetes.io/pvc-protection
+  
+  # Ensure standard Kubernetes dashboards are pre-loaded
+  defaultDashboardsEnabled: true
+  
+  # Configure Grafana to discover Prometheus
+  sidecar:
+    datasources:
+      enabled: true
+      defaultDatasourceEnabled: true
+    dashboards:
+      enabled: true

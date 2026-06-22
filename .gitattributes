@@ -1,0 +1,13 @@
+# Normalize line endings to LF in the repository
+* text=auto eol=lf
+
+# Terraform files
+*.tf        text eol=lf
+*.tfvars    text eol=lf
+
+# YAML files
+*.yml       text eol=lf
+*.yaml      text eol=lf
+
+# Markdown and docs
+*.md        text eol=lf
